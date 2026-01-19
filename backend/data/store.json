@@ -1,0 +1,79 @@
+{
+  "snapshots": {
+    "2026-01-19": {
+      "date": "2026-01-19",
+      "collection": {
+        "reports": [
+          {
+            "title": "Example Financial Report",
+            "source": "https://example.com",
+            "date": "2026-01-19",
+            "content": "Example Domain body{background:#eee;width:60vw;margin:15vh auto;font-family:system-ui,sans-serif}h1{font-size:1.5em}div{opacity:0.8}a:link,a:visited{color:#348} Example Domain This domain is for use in documentation examples without needing permission. Avoid use in operations. Learn more"
+          }
+        ],
+        "news": [
+          {
+            "title": "Example Finance News",
+            "source": "https://example.com",
+            "date": "2026-01-19",
+            "content": "Example Domain body{background:#eee;width:60vw;margin:15vh auto;font-family:system-ui,sans-serif}h1{font-size:1.5em}div{opacity:0.8}a:link,a:visited{color:#348} Example Domain This domain is for use in documentation examples without needing permission. Avoid use in operations. Learn more"
+          }
+        ],
+        "date": "2026-01-19"
+      },
+      "knowledge": [],
+      "analysis": {
+        "date": "2026-01-19",
+        "provider": "deepseek",
+        "headline": "DeepSeek 智能分析简报",
+        "highlights": [
+          "新闻: Example Finance News",
+          "财报: Example Financial Report"
+        ]
+      },
+      "recommendation": [
+        "关注 新闻: Example Finance News",
+        "关注 财报: Example Financial Report"
+      ],
+      "updated_at": "2026-01-19T08:35:26.969335"
+    },
+    "2026-01-13": {
+      "date": "2026-01-13",
+      "collection": {
+        "reports": [
+          {
+            "title": "Example Financial Report",
+            "source": "https://example.com",
+            "date": "2026-01-19",
+            "content": "Example Domain body{background:#eee;width:60vw;margin:15vh auto;font-family:system-ui,sans-serif}h1{font-size:1.5em}div{opacity:0.8}a:link,a:visited{color:#348} Example Domain This domain is for use in documentation examples without needing permission. Avoid use in operations. Learn more"
+          }
+        ],
+        "news": [
+          {
+            "title": "Example Finance News",
+            "source": "https://example.com",
+            "date": "2026-01-19",
+            "content": "Example Domain body{background:#eee;width:60vw;margin:15vh auto;font-family:system-ui,sans-serif}h1{font-size:1.5em}div{opacity:0.8}a:link,a:visited{color:#348} Example Domain This domain is for use in documentation examples without needing permission. Avoid use in operations. Learn more"
+          }
+        ],
+        "date": "2026-01-19"
+      },
+      "knowledge": [],
+      "analysis": {
+        "date": "2026-01-19",
+        "provider": "deepseek",
+        "headline": "DeepSeek 智能分析简报",
+        "highlights": [
+          "新闻: Example Finance News",
+          "财报: Example Financial Report"
+        ]
+      },
+      "recommendation": [
+        "关注 新闻: Example Finance News",
+        "关注 财报: Example Financial Report"
+      ],
+      "updated_at": "2026-01-19"
+    }
+  },
+  "model_configs": {}
+}

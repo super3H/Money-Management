@@ -43,6 +43,46 @@
   border-color: #334155;
 }
 
+.sidebar-panel {
+  border-top: 1px solid #1f2a44;
+  padding-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sidebar-title {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.sidebar-form {
+  display: grid;
+  gap: 10px;
+}
+
+.sidebar-form input,
+.sidebar-form select,
+.sidebar-form button {
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid #334155;
+  background: #0b1220;
+  color: #e2e8f0;
+  font-size: 13px;
+}
+
+.sidebar-form button {
+  background: #1d4ed8;
+  border-color: #1d4ed8;
+  cursor: pointer;
+}
+
+.sidebar-status {
+  font-size: 12px;
+  color: #94a3b8;
+}
+
 .content {
   flex: 1;
   padding: 24px;
@@ -78,6 +118,11 @@
   border: 1px solid #cbd5f5;
   background: #fff;
   font-size: 14px;
+}
+
+.date-picker input.has-content {
+  background: #fef3c7;
+  border-color: #f59e0b;
 }
 
 .panel {

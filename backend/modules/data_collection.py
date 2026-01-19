@@ -23,7 +23,10 @@ class DataCollector:
     def __init__(self, sources=None):
         self.sources = sources or {
             "reports": [
-                {"name": "Example Financial Report", "url": "https://example.com"},
+                {"name": "UBS 投行研报洞察", "url": "https://www.ubs.com/global/en/investment-bank/insights-and-data/global-research.html"},
+                {"name": "UBS 投行洞察中心", "url": "https://www.ubs.com/global/en/investment-bank/insights-and-data.html"},
+                {"name": "汇丰全球研究", "url": "https://www.gbm.hsbc.com/en-gb/campaigns/global-research"},
+                {"name": "汇丰研究开放内容", "url": "https://www.gbm.hsbc.com/en-gb/campaigns/global-research/open-pass"},
             ],
             "news": [
                 {"name": "Example Finance News", "url": "https://example.com"},
@@ -90,8 +93,8 @@ class DataCollector:
             return {"status": "ok" if self.parse_excel(data, ext) else "needs_parser", "text": self.parse_excel(data, ext)}
         return {"status": "unsupported", "text": ""}
 
-    def collect(self):
-        date_key = datetime.utcnow().strftime("%Y-%m-%d")
+    def collect(self, date_key=None):
+        date_key = date_key or datetime.utcnow().strftime("%Y-%m-%d")
         reports = []
         for item in self.sources["reports"]:
             data, content_type = self.fetch_url(item["url"])

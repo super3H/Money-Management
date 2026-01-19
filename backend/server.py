@@ -4,7 +4,7 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlparse
 
 from modules import Analyzer, DataCollector, KnowledgeBase, UpdateScheduler
-from modules.storage import load_store, save_store, today_key
+from modules.storage import load_store, save_store, today_key, get_model_config, set_model_config
 
 
 BASE_DIR = os.path.dirname(os.path.dirname(__file__))
@@ -50,20 +50,35 @@ class Handler(SimpleHTTPRequestHandler):
             store = load_store()
             snapshot = store["snapshots"].get(date_key)
             if not snapshot:
-                collected = collector.collect()
-                knowledge_hits = knowledge.search("投资")
-                analysis = analyzer.summarize(collected, knowledge_hits)
-                recommendations = analyzer.recommend(analysis)
-                snapshot = {
-                    "date": date_key,
-                    "collection": collected,
-                    "knowledge": knowledge_hits,
-                    "analysis": analysis,
-                    "recommendation": recommendations,
-                    "updated_at": collected["date"],
-                }
-                store["snapshots"][date_key] = snapshot
-                save_store(store)
+                if date_key == today_key():
+                    collected = collector.collect(date_key)
+                    knowledge_hits = knowledge.search("投资")
+                    analysis = analyzer.summarize(collected, knowledge_hits, date_key)
+                    recommendations = analyzer.recommend(analysis)
+                    snapshot = {
+                        "date": date_key,
+                        "collection": collected,
+                        "knowledge": knowledge_hits,
+                        "analysis": analysis,
+                        "recommendation": recommendations,
+                        "updated_at": collected["date"],
+                    }
+                    store["snapshots"][date_key] = snapshot
+                    save_store(store)
+                else:
+                    snapshot = {
+                        "date": date_key,
+                        "collection": {"reports": [], "news": [], "date": date_key},
+                        "knowledge": [],
+                        "analysis": {
+                            "date": date_key,
+                            "provider": analyzer.provider,
+                            "headline": "暂无分析",
+                            "highlights": [],
+                        },
+                        "recommendation": [],
+                        "updated_at": date_key,
+                    }
             _json_response(self, snapshot)
             return
         if self.path.startswith("/api/knowledge/search"):
@@ -74,6 +89,32 @@ class Handler(SimpleHTTPRequestHandler):
             return
         if self.path.startswith("/api/providers"):
             _json_response(self, {"providers": ["deepseek", "chatgpt", "gemini", "glm4.7", "minimax"]})
+            return
+        if self.path.startswith("/api/available-dates"):
+            store = load_store()
+            dates = []
+            for date_key, snapshot in store.get("snapshots", {}).items():
+                collection = snapshot.get("collection", {})
+                knowledge_hits = snapshot.get("knowledge", [])
+                analysis = snapshot.get("analysis", {})
+                recommendation = snapshot.get("recommendation", [])
+                has_content = (
+                    len(collection.get("reports", [])) > 0
+                    or len(collection.get("news", [])) > 0
+                    or len(knowledge_hits) > 0
+                    or len(analysis.get("highlights", [])) > 0
+                    or len(recommendation) > 0
+                )
+                if has_content:
+                    dates.append(date_key)
+            dates.sort(reverse=True)
+            _json_response(self, {"dates": dates})
+            return
+        if self.path.startswith("/api/model-config"):
+            query = parse_qs(urlparse(self.path).query)
+            provider = query.get("provider", ["deepseek"])[0]
+            config = get_model_config(provider)
+            _json_response(self, {"provider": provider, **config})
             return
         return super().do_GET()
 
@@ -99,18 +140,34 @@ class Handler(SimpleHTTPRequestHandler):
             body = _load_body(self)
             provider = body.get("provider") or "deepseek"
             analyzer.provider = provider
+            config = get_model_config(provider)
             store = load_store()
             date_key = body.get("date", today_key())
             snapshot = store["snapshots"].get(date_key)
             if not snapshot:
-                collected = collector.collect()
-                knowledge_hits = knowledge.search("投资")
+                if date_key == today_key():
+                    collected = collector.collect(date_key)
+                    knowledge_hits = knowledge.search("投资")
+                else:
+                    collected = {"reports": [], "news": [], "date": date_key}
+                    knowledge_hits = []
             else:
                 collected = snapshot["collection"]
                 knowledge_hits = snapshot["knowledge"]
-            analysis = analyzer.summarize(collected, knowledge_hits)
+            analysis = analyzer.summarize(collected, knowledge_hits, date_key)
             recommendations = analyzer.recommend(analysis)
-            _json_response(self, {"analysis": analysis, "recommendation": recommendations})
+            _json_response(self, {"analysis": analysis, "recommendation": recommendations, "config": config})
+            return
+        if self.path == "/api/model-config":
+            body = _load_body(self)
+            provider = body.get("provider") or "deepseek"
+            config = {
+                "apiKey": body.get("apiKey", ""),
+                "baseUrl": body.get("baseUrl", ""),
+                "updatedAt": body.get("updatedAt") or today_key(),
+            }
+            set_model_config(provider, config)
+            _json_response(self, {"status": "ok", "provider": provider})
             return
         self.send_error(404)
 

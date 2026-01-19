@@ -16,13 +16,22 @@
           <button class="menu-item" data-module="analysis">智能分析</button>
           <button class="menu-item" data-module="recommendation">个性推荐</button>
         </nav>
+        <section class="sidebar-panel">
+          <div class="sidebar-title">模型配置</div>
+          <div class="sidebar-form">
+            <select id="configProviderSelect"></select>
+            <input id="configApiKey" type="password" placeholder="API Key" />
+            <input id="configBaseUrl" type="text" placeholder="Base URL" />
+            <button id="saveConfigBtn">保存配置</button>
+            <div id="configStatus" class="sidebar-status"></div>
+          </div>
+        </section>
       </aside>
       <main class="content">
         <header class="header">
           <div class="header-title">投资情报中心</div>
           <div class="date-picker">
             <input type="date" id="dateInput" />
-            <button id="refreshBtn">更新</button>
           </div>
         </header>
         <section class="panel">
@@ -31,18 +40,6 @@
             <div id="panelMeta"></div>
           </div>
           <div id="panelBody" class="panel-body"></div>
-        </section>
-        <section class="panel">
-          <div class="panel-header">
-            <div>快速操作</div>
-          </div>
-          <div class="panel-body actions">
-            <input id="searchInput" type="text" placeholder="本地知识库语义搜索" />
-            <button id="searchBtn">搜索</button>
-            <select id="providerSelect"></select>
-            <button id="analyzeBtn">切换模型分析</button>
-          </div>
-          <div id="searchResults" class="panel-body"></div>
         </section>
       </main>
     </div>

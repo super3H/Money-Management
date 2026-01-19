@@ -16,7 +16,7 @@ class UpdateScheduler:
         store = load_store()
         collected = self.collector.collect()
         knowledge_hits = self.knowledge.search("投资")
-        analysis = self.analyzer.summarize(collected, knowledge_hits)
+        analysis = self.analyzer.summarize(collected, knowledge_hits, collected["date"])
         recommendations = self.analyzer.recommend(analysis)
         snapshot = {
             "date": collected["date"],

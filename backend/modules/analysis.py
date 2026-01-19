@@ -6,8 +6,8 @@ class Analyzer:
     def __init__(self, provider="deepseek"):
         self.provider = provider
 
-    def summarize(self, collected, knowledge_hits):
-        date_key = datetime.utcnow().strftime("%Y-%m-%d")
+    def summarize(self, collected, knowledge_hits, date_key=None):
+        date_key = date_key or datetime.utcnow().strftime("%Y-%m-%d")
         facts = []
         for item in collected.get("news", []):
             facts.append(f"新闻: {item.get('title')}")

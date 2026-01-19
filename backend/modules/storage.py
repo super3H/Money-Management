@@ -17,15 +17,30 @@ def _store_path():
 def load_store():
     path = _store_path()
     if not os.path.exists(path):
-        return {"snapshots": {}}
+        return {"snapshots": {}, "model_configs": {}}
     with open(path, "r", encoding="utf-8") as f:
-        return json.load(f)
+        store = json.load(f)
+        store.setdefault("snapshots", {})
+        store.setdefault("model_configs", {})
+        return store
 
 
 def save_store(store):
     path = _store_path()
     with open(path, "w", encoding="utf-8") as f:
         json.dump(store, f, ensure_ascii=False, indent=2)
+
+
+def get_model_config(provider):
+    store = load_store()
+    return store.get("model_configs", {}).get(provider, {})
+
+
+def set_model_config(provider, config):
+    store = load_store()
+    store.setdefault("model_configs", {})
+    store["model_configs"][provider] = config
+    save_store(store)
 
 
 def today_key():
