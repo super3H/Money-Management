@@ -31,7 +31,24 @@
         <header class="header">
           <div class="header-title">投资情报中心</div>
           <div class="date-picker">
-            <input type="date" id="dateInput" />
+            <button id="calendarToggle" class="calendar-toggle">展开日期</button>
+            <div id="calendarPanel" class="calendar collapsed">
+              <div class="calendar-header">
+                <button id="prevMonth" class="calendar-nav">‹</button>
+                <div id="calendarTitle" class="calendar-title"></div>
+                <button id="nextMonth" class="calendar-nav">›</button>
+              </div>
+              <div class="calendar-weekdays">
+                <span>日</span>
+                <span>一</span>
+                <span>二</span>
+                <span>三</span>
+                <span>四</span>
+                <span>五</span>
+                <span>六</span>
+              </div>
+              <div id="calendarGrid" class="calendar-grid"></div>
+            </div>
           </div>
         </header>
         <section class="panel">

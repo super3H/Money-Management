@@ -17,20 +17,26 @@ const moduleLabels = {
 const panelBody = document.getElementById("panelBody");
 const panelTitle = document.getElementById("panelTitle");
 const panelMeta = document.getElementById("panelMeta");
-const dateInput = document.getElementById("dateInput");
+const calendarTitle = document.getElementById("calendarTitle");
+const calendarGrid = document.getElementById("calendarGrid");
+const prevMonthBtn = document.getElementById("prevMonth");
+const nextMonthBtn = document.getElementById("nextMonth");
+const calendarToggle = document.getElementById("calendarToggle");
+const calendarPanel = document.getElementById("calendarPanel");
 const configProviderSelect = document.getElementById("configProviderSelect");
 const configApiKey = document.getElementById("configApiKey");
 const configBaseUrl = document.getElementById("configBaseUrl");
 const saveConfigBtn = document.getElementById("saveConfigBtn");
 const configStatus = document.getElementById("configStatus");
-
-dateInput.value = state.date;
+const calendarState = {
+  year: Number(state.date.slice(0, 4)),
+  month: Number(state.date.slice(5, 7)) - 1,
+};
 
 async function fetchSnapshot() {
   const res = await fetch(`${apiBase}/api/overview?date=${state.date}`);
   state.snapshot = await res.json();
   loadAvailableDates();
-  updateDateHighlight();
   render();
 }
 
@@ -119,11 +125,52 @@ function render() {
   }
 }
 
-function updateDateHighlight() {
-  if (state.availableDates.includes(state.date)) {
-    dateInput.classList.add("has-content");
-  } else {
-    dateInput.classList.remove("has-content");
+function pad2(value) {
+  return String(value).padStart(2, "0");
+}
+
+function formatDate(year, month, day) {
+  return `${year}-${pad2(month + 1)}-${pad2(day)}`;
+}
+
+function sameMonth(year, month, date) {
+  return date.getFullYear() === year && date.getMonth() === month;
+}
+
+function renderCalendar() {
+  const year = calendarState.year;
+  const month = calendarState.month;
+  calendarTitle.textContent = `${year}年${month + 1}月`;
+  calendarGrid.innerHTML = "";
+  const firstDay = new Date(year, month, 1);
+  const startWeekday = firstDay.getDay();
+  const startDate = new Date(year, month, 1 - startWeekday);
+  for (let i = 0; i < 42; i += 1) {
+    const current = new Date(startDate);
+    current.setDate(startDate.getDate() + i);
+    const cell = document.createElement("button");
+    cell.className = "calendar-day";
+    if (!sameMonth(year, month, current)) {
+      cell.classList.add("other");
+    }
+    const dateValue = formatDate(current.getFullYear(), current.getMonth(), current.getDate());
+    if (state.availableDates.includes(dateValue)) {
+      cell.classList.add("has-content");
+    }
+    if (dateValue === state.date) {
+      cell.classList.add("active");
+    }
+    cell.textContent = String(current.getDate());
+    cell.addEventListener("click", () => {
+      state.date = dateValue;
+      calendarState.year = current.getFullYear();
+      calendarState.month = current.getMonth();
+      fetchSnapshot();
+      renderCalendar();
+      calendarPanel.classList.add("collapsed");
+      calendarToggle.textContent = "展开日期";
+    });
+    calendarGrid.appendChild(cell);
   }
 }
 
@@ -136,16 +183,36 @@ document.querySelectorAll(".menu-item").forEach((btn) => {
   });
 });
 
-dateInput.addEventListener("change", () => {
-  state.date = dateInput.value;
-  fetchSnapshot();
+prevMonthBtn.addEventListener("click", () => {
+  if (calendarState.month === 0) {
+    calendarState.month = 11;
+    calendarState.year -= 1;
+  } else {
+    calendarState.month -= 1;
+  }
+  renderCalendar();
+});
+
+nextMonthBtn.addEventListener("click", () => {
+  if (calendarState.month === 11) {
+    calendarState.month = 0;
+    calendarState.year += 1;
+  } else {
+    calendarState.month += 1;
+  }
+  renderCalendar();
+});
+
+calendarToggle.addEventListener("click", () => {
+  const collapsed = calendarPanel.classList.toggle("collapsed");
+  calendarToggle.textContent = collapsed ? "展开日期" : "收起日期";
 });
 
 async function loadAvailableDates() {
   const res = await fetch(`${apiBase}/api/available-dates`);
   const data = await res.json();
   state.availableDates = data.dates || [];
-  updateDateHighlight();
+  renderCalendar();
 }
 
 async function loadProviders() {
@@ -190,3 +257,4 @@ saveConfigBtn.addEventListener("click", async () => {
 loadProviders().then(() => loadConfig(configProviderSelect.value));
 loadAvailableDates();
 fetchSnapshot();
+renderCalendar();

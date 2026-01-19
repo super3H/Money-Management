@@ -120,7 +120,85 @@
   font-size: 14px;
 }
 
-.date-picker input.has-content {
+.calendar {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 12px;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
+  min-width: 280px;
+}
+
+.calendar.collapsed {
+  display: none;
+}
+
+.calendar-toggle {
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid #cbd5f5;
+  background: #fff;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.calendar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.calendar-title {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.calendar-nav {
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 4px 10px;
+  cursor: pointer;
+}
+
+.calendar-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  font-size: 12px;
+  color: #64748b;
+  text-align: center;
+  margin-bottom: 6px;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+
+.calendar-day {
+  border: 1px solid transparent;
+  border-radius: 8px;
+  padding: 6px 0;
+  font-size: 12px;
+  text-align: center;
+  cursor: pointer;
+  background: #f8fafc;
+}
+
+.calendar-day.other {
+  color: #94a3b8;
+  background: #f1f5f9;
+}
+
+.calendar-day.active {
+  background: #1d4ed8;
+  color: #fff;
+}
+
+.calendar-day.has-content {
   background: #fef3c7;
   border-color: #f59e0b;
 }
