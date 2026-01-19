@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>智能代理系统</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <aside class="sidebar">
+        <div class="brand">智能代理系统</div>
+        <nav class="menu">
+          <button class="menu-item active" data-module="collection">数据收集</button>
+          <button class="menu-item" data-module="knowledge">本地知识库</button>
+          <button class="menu-item" data-module="analysis">智能分析</button>
+          <button class="menu-item" data-module="recommendation">个性推荐</button>
+        </nav>
+      </aside>
+      <main class="content">
+        <header class="header">
+          <div class="header-title">投资情报中心</div>
+          <div class="date-picker">
+            <input type="date" id="dateInput" />
+            <button id="refreshBtn">更新</button>
+          </div>
+        </header>
+        <section class="panel">
+          <div class="panel-header">
+            <div id="panelTitle">数据收集</div>
+            <div id="panelMeta"></div>
+          </div>
+          <div id="panelBody" class="panel-body"></div>
+        </section>
+        <section class="panel">
+          <div class="panel-header">
+            <div>快速操作</div>
+          </div>
+          <div class="panel-body actions">
+            <input id="searchInput" type="text" placeholder="本地知识库语义搜索" />
+            <button id="searchBtn">搜索</button>
+            <select id="providerSelect"></select>
+            <button id="analyzeBtn">切换模型分析</button>
+          </div>
+          <div id="searchResults" class="panel-body"></div>
+        </section>
+      </main>
+    </div>
+    <script src="app.js"></script>
+  </body>
+</html>
